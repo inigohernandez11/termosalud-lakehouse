@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- termosalud-lakehouse ---
+# Estado local de la CLI y los bundles de Databricks
+.databricks/
+
+# Datos descargados en local (los datos nunca van al repo)
+data/
