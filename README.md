@@ -39,15 +39,17 @@ Cada decisión relevante está documentada en [docs/decisiones](docs/decisiones/
 
 ## Hoja de ruta
 - [x] Diseño inicial y decisión de entornos
-- [ ] Ingesta de MoMo (bronze)
-- [ ] Ingesta de AEMET (bronze)
-- [ ] Extracción de umbrales del Plan Calor
-- [ ] Capa silver con controles de calidad
-- [ ] CDC (SCD tipo 2)
+- [x] MoMo: ingesta incremental (bronze)
+- [x] MoMo: análisis de revisiones entre descargas
+- [x] MoMo: capa silver con controles de calidad
+- [ ] MoMo: CDC (SCD tipo 2)
+- [ ] AEMET: ingesta (bronze) y capa silver
+- [ ] Plan Calor: extracción de umbrales (SCD tipo 2)
 - [ ] Capa gold e indicadores
 - [ ] Orquestación con Lakeflow Jobs
 - [ ] Gobernanza con Unity Catalog
 - [ ] CI/CD y despliegue a producción
+- [ ] Optimización de rendimiento y costes
 
 ## Limitaciones
 Análisis descriptivo: no es un estudio epidemiológico ni establece relaciones

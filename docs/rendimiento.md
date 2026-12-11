@@ -40,6 +40,8 @@ DESCRIBE DETAIL termosalud_dev.bronze.momo_raw;
 | 2026-12-03 | Bronze MoMo: sin ficheros nuevos | 0 | 10 s | ~5 s | — |
 | 2026-12-03 | Bronze MoMo: full refresh con expectation | 7.521.984 | 45 s | ~23 s | 15,7 MB en 1 fichero |
 | 2026-12-08 | Bronze MoMo: carga incremental de una descarga | 7.521.984 | 58 s | ~23 s | 31,4 MB en 2 fichero |
+| 2026-12-11 | Pipeline MoMo: silver carga inicial (2 descargas) | 15.056.064 | 63 s | ~19 s | ... |
+| 2026-12-11 | Pipeline MoMo: full refresh (bronze + silver, 2 descargas) | 15.056.064 por tabla | 104 s | bronze 34 s, silver 20 s | bronze ... MB, silver ... MB |
 
 ## Observaciones
 1. **El arranque domina.** En la carga inicial, unos 40 de los 63 segundos fueron arranque. Con ingestas diarias pequeñas, el coste fijo de arrancar pesa más que el de procesar, así que conviene agrupar ejecuciones en un único job.
