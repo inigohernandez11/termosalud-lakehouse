@@ -21,7 +21,7 @@ Los datos no se incluyen en este repositorio. Cada fuente se cita según sus
 condiciones de reutilización.
 
 ## Arquitectura (prevista)
-- **Ingesta incremental** con Auto Loader y COPY INTO desde un Volume de Unity Catalog.
+- **Ingesta incremental** con Auto Loader desde un Volume de Unity Catalog.
 - **Arquitectura medallón** (bronze → silver → gold) con Lakeflow Declarative
   Pipelines y controles de calidad con expectations.
 - **CDC con SCD tipo 2** para las revisiones de los datos provisionales de MoMo
