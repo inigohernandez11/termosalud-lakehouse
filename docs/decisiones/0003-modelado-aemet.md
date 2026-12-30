@@ -1,4 +1,3 @@
-%md
 # 0003 - Reglas de modelado de AEMET
 
 - **Fecha:** 2026-12-15
