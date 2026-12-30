@@ -23,7 +23,8 @@ FORMATO_VALIDO = {
 @dp.table(
     name="momo_raw",
     comment="MoMo (ISCIII) en bruto: una copia completa por descarga, columnas como texto.",
-    table_properties={"quality": "bronze"},
+        # Decisión 0006: los CSV antiguos se borran del volume, así que un full refresh no debe vaciar bronze
+    table_properties={"quality": "bronze", "pipelines.reset.allowed": "false"},
 )
 @dp.expect("fecha_descarga_informada", "fecha_descarga IS NOT NULL")
 @dp.expect_all(FORMATO_VALIDO)

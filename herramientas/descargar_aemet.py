@@ -6,8 +6,8 @@ La API key se lee de la variable de entorno AEMET_API_KEY: nunca se escribe en e
 Uso:
     python descargar_aemet.py --inicio 2026-07-01 --fin 2026-07-15
 
-Crea (por defecto, en la carpeta personal, fuera de cualquier repositorio):
-    ~/termosalud_descargas/aemet/diarios/fecha_descarga=AAAA-MM-DD/aemet_diarios_AAAAMMDD_AAAAMMDD.json
+Crea (por defecto, en la carpeta data/ del repositorio, que está en .gitignore):
+    data/aemet/diarios/fecha_descarga=AAAA-MM-DD/aemet_diarios_AAAAMMDD_AAAAMMDD.json
 
 Esa estructura es la misma que la del volume: basta con subir la carpeta fecha_descarga=... a
 /Volumes/termosalud_dev/landing/raw/aemet/diarios/
@@ -26,6 +26,8 @@ URL_BASE = "https://opendata.aemet.es/opendata/api/valores/climatologicos/diario
 MAX_DIAS = 15  # con todas las estaciones, AEMET no admite tramos más largos
 INTENTOS = 5
 CODIFICACION = "ISO-8859-15"  # los ficheros de AEMET no vienen en UTF-8
+# Carpeta data/ del repositorio (este script está en herramientas/). Está en .gitignore: los datos nunca se suben a Git
+CARPETA_DATOS = Path(__file__).resolve().parent.parent / "data"
 
 
 def pedir(url, api_key=None):
@@ -52,8 +54,8 @@ def main():
     p = argparse.ArgumentParser(description="Descarga climatologías diarias de AEMET (todas las estaciones).")
     p.add_argument("--inicio", required=True, type=date.fromisoformat, help="primer día (AAAA-MM-DD)")
     p.add_argument("--fin", required=True, type=date.fromisoformat, help="último día (AAAA-MM-DD)")
-    p.add_argument("--salida", type=Path, default=Path.home() / "termosalud_descargas",
-                   help="carpeta local de destino (por defecto, ~/termosalud_descargas)")
+    p.add_argument("--salida", type=Path, default=CARPETA_DATOS,
+                   help="carpeta local de destino (por defecto, data/ del repositorio, ignorada por Git)")
     p.add_argument("--fecha-descarga", type=date.fromisoformat, default=date.today(),
                    help="fecha de la carpeta fecha_descarga=... (por defecto, hoy)")
     a = p.parse_args()
