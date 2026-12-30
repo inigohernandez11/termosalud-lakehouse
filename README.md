@@ -44,7 +44,7 @@ Cada decisión relevante está documentada en [docs/decisiones](docs/decisiones/
 - [x] MoMo: capa silver con controles de calidad
 - [x] MoMo: CDC (SCD tipo 2)
 - [x] AEMET: ingesta incremental (bronze)
-- [ ] AEMET: capa silver y correspondencia de provincias
+- [x] AEMET: capa silver y correspondencia de provincias
 - [ ] Plan Calor: extracción de umbrales (SCD tipo 2)
 - [ ] Capa gold e indicadores
 - [ ] Orquestación con Lakeflow Jobs
