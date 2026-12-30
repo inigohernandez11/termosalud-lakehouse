@@ -42,6 +42,6 @@ Notebook 03, sección "CDC" (17-12-2026). Las cifras cuadran fila a fila con las
 ## Consecuencias
 
 - **No detecta filas que desaparezcan** de una descarga, porque AUTO CDC solo aplica las filas que llegan. Hoy no ocurre: en la comparación del 02-12 y el 09-12, todas las filas de la primera descarga estaban en la segunda. Si pasara, habría que valorar el flujo desde snapshots.
-- **El historial depende de que silver conserve todas las descargas.** Si se borran descargas antiguas y después se hace un full refresh, el historial se reconstruiría incompleto. La retención se decidirá en la decisión 0005.
+- **El historial depende de que silver conserve todas las descargas.** Si se borran descargas antiguas y después se hace un full refresh, el historial se reconstruiría incompleto. La retención se decidirá en la decisión 0006.
 - **Las tablas del CDC ocupan unas 2 veces más por fila que silver** (ver `docs/rendimiento.md`). Candidatas a liquid clustering en el bloque de optimización.
 - **La lista de medidas está repetida** en `bronze_momo.py`, `silver_momo.py` y `cdc_momo.py`. Se moverá a código compartido.
