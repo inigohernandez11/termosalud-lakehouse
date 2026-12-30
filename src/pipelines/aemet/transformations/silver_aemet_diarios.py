@@ -52,3 +52,25 @@ dp.create_auto_cdc_flow(
     sequence_by="fecha_descarga",
     stored_as_scd_type=1,
 )
+
+# Columnas cuyo cambio crea una versión nueva en el historial:
+# los 8 campos medidos y las dos marcas de precipitación
+CAMPOS_HISTORIAL = CAMPOS + ["prec", "prec_inapreciable", "prec_acumulada"]
+
+# Historial de correcciones de AEMET (SCD tipo 2).
+# Decidido con el criterio fijado antes de medir (notebook 07 y decisión 0005).
+dp.create_streaming_table(
+    name="silver.aemet_diarios_historico",
+    comment="Climatologías diarias de AEMET: historial de correcciones (SCD tipo 2). Solo hay versión nueva cuando cambia algún campo medido.",
+    table_properties={"quality": "silver"},
+)
+
+dp.create_auto_cdc_flow(
+    target="silver.aemet_diarios_historico",
+    source="silver.aemet_diarios_limpio",
+    keys=CLAVE,
+    sequence_by="fecha_descarga",
+    stored_as_scd_type=2,
+    except_column_list=["fecha_descarga", "_fichero_origen"],
+    track_history_column_list=CAMPOS_HISTORIAL,
+)
